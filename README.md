@@ -38,7 +38,7 @@ Os arquivos são conferidos pelo CRC-32. Se faltar algum, o script diz qual. A l
 - **CD gravado:** não é recomendado. O leitor do console é lento para estes jogos.
 
 ## USB-GDROM: converter GDI em CDI
-Baixe [gdi-para-cdi/gdi2cdi.html](gdi-para-cdi/gdi2cdi.html), abra no navegador e escolha a pasta do jogo. O arquivo `.cdi` é criado no seu computador, sem instalar nada e sem enviar nada para a internet.
+**[Abra o conversor](https://fabio14789.github.io/neogeo-dreamcast/gdi-para-cdi/gdi2cdi.html)** no navegador do computador e escolha a pasta do jogo. Para usar sem internet, baixe o arquivo [gdi2cdi.html](gdi-para-cdi/gdi2cdi.html). O arquivo `.cdi` é criado no seu computador, sem instalar nada e sem enviar nada para a internet.
 
 Quem prefere a linha de comando usa `python3 gdi-para-cdi/gdi2cdi.py PASTA_DO_GDI`. A ferramenta serve para os jogos separados deste projeto; não converte coletâneas nem outros jogos.
 
@@ -146,6 +146,6 @@ Os jogos, os nomes e as marcas são dos seus donos. Projeto de fãs, sem fins lu
 
 Files are matched by CRC-32, and `tools/arquivos.txt` lists what each game needs. The ports are made for GDEMU.
 
-**USB-GDROM:** the GDI does not boot on some units. Download [gdi-para-cdi/gdi2cdi.html](gdi-para-cdi/gdi2cdi.html), open it in your browser and choose the game folder: it creates a `.cdi` file on your computer, with nothing to install or upload. Command line: `python3 gdi-para-cdi/gdi2cdi.py GDI_FOLDER`. It only supports this project's individual games. Burning to CD-R is not recommended.
+**USB-GDROM:** the GDI does not boot on some units. **[Open the converter](https://fabio14789.github.io/neogeo-dreamcast/gdi-para-cdi/gdi2cdi.html)** in your computer's browser and choose the game folder (or download [gdi2cdi.html](gdi-para-cdi/gdi2cdi.html) to use it offline): it creates a `.cdi` file on your computer, with nothing to install or upload. Command line: `python3 gdi-para-cdi/gdi2cdi.py GDI_FOLDER`. It only supports this project's individual games. Burning to CD-R is not recommended.
 
 Forks and pull requests are welcome. The code is GPL-3.0, so if you distribute a modified version, publish its source too. This is a non-profit fan project, not affiliated with SNK or SEGA.
