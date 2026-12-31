@@ -1,0 +1,26 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto garou
+jogo 253-c1.c1 8388608 0603e046
+jogo 253-c2.c2 8388608 0917d2a4
+jogo 253-c3.c3 8388608 6737c92d
+jogo 253-c4.c4 8388608 5ba92ec6
+jogo 253-c5.c5 8388608 3eab5557
+jogo 253-c6.c6 8388608 308d098b
+jogo 253-c7.c7 8388608 c0e995ae
+jogo 253-c8.c8 8388608 21a11303
+jogo 253-ep1.p1 2097152 ea3171a4
+jogo 253-ep2.p2 2097152 382f704b
+jogo 253-ep3.p3 2097152 e395bfdd
+jogo 253-ep4.p4 2097152 da92c08e
+jogo 253-m1.m1 262144 36a806be
+jogo 253-v1.v1 4194304 263e388c
+jogo 253-v2.v2 4194304 2c6bc7be
+jogo 253-v3.v3 4194304 0425b27d
+jogo 253-v4.v4 4194304 a54be8a9
+jogo kf.neo-sma 262144 98bc93dc
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

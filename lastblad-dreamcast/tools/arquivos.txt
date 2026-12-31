@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto lastblad
+jogo 234-c1.c1 8388608 9f7e2bd3
+jogo 234-c2.c2 8388608 80623d3c
+jogo 234-c3.c3 8388608 91ab1a30
+jogo 234-c4.c4 8388608 3d60b037
+jogo 234-c5.c5 4194304 1ba80cee
+jogo 234-c6.c6 4194304 beafd091
+jogo 234-m1.m1 131072 087628ea
+jogo 234-p1.p1 1048576 e123a5a3
+jogo 234-p2.sp2 4194304 0fdc289e
+jogo 234-s1.s1 131072 95561412
+jogo 234-v1.v1 4194304 ed66b76f
+jogo 234-v2.v2 4194304 a0e7f6e2
+jogo 234-v3.v3 4194304 a506e1e2
+jogo 234-v4.v4 4194304 0e34157f
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

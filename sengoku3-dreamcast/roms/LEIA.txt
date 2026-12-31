@@ -1,0 +1,2 @@
+Ponha aqui a ROM do jogo e a BIOS (neogeo.7z ou neogeo.zip). Veja o leia.txt da pasta do jogo.
+O .gitignore impede que elas subam para o GitHub.

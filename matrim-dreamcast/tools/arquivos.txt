@@ -1,0 +1,21 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto matrim
+jogo 266-c1.c1 8388608 505f4e30
+jogo 266-c2.c2 8388608 3cb57482
+jogo 266-c3.c3 8388608 f1cc6ad0
+jogo 266-c4.c4 8388608 45b806b7
+jogo 266-c5.c5 8388608 9a15dd6b
+jogo 266-c6.c6 8388608 281cb939
+jogo 266-c7.c7 8388608 4b71f780
+jogo 266-c8.c8 8388608 29873d33
+jogo 266-m1.m1 131072 456c3e6c
+jogo 266-p1.p1 1048576 5d4c2dc7
+jogo 266-p2.sp2 4194304 a14b1906
+jogo 266-v1.v1 8388608 a4f83690
+jogo 266-v2.v2 8388608 d0f69eda
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

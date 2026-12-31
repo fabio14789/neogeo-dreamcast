@@ -1,0 +1,17 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto mslug
+jogo 201-c1.c1 4194304 72813676
+jogo 201-c2.c2 4194304 96f62574
+jogo 201-c3.c3 4194304 5121456a
+jogo 201-c4.c4 4194304 f4ad59a3
+jogo 201-m1.m1 131072 c28b3253
+jogo 201-p1.p1 2097152 08d8daa5
+jogo 201-s1.s1 131072 2f55958d
+jogo 201-v1.v1 4194304 23d22ed1
+jogo 201-v2.v2 4194304 472cf9db
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

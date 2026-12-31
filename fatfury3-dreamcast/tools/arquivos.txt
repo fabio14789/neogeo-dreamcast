@@ -1,0 +1,21 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto fatfury3
+jogo 069-c1.c1 4194304 e302f93c
+jogo 069-c2.c2 4194304 1053a455
+jogo 069-c3.c3 4194304 1c0fde2f
+jogo 069-c4.c4 4194304 a25fc3d0
+jogo 069-c5.c5 2097152 b3ec6fa6
+jogo 069-c6.c6 2097152 69210441
+jogo 069-m1.m1 131072 fce72926
+jogo 069-p1.p1 1048576 a8bcfbbc
+jogo 069-s1.s1 131072 0b33a800
+jogo 069-sp2.sp2 2097152 dbe963ed
+jogo 069-v1.v1 4194304 2bdbd4db
+jogo 069-v2.v2 4194304 a698a487
+jogo 069-v3.v3 2097152 581c5304
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

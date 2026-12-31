@@ -1,0 +1,21 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto svc
+jogo 269-c1r.c1 8388608 887b4068
+jogo 269-c2r.c2 8388608 4e8903e4
+jogo 269-c3r.c3 8388608 7d9c55b0
+jogo 269-c4r.c4 8388608 8acb5bb6
+jogo 269-c5r.c5 8388608 097a4157
+jogo 269-c6r.c6 8388608 e19df344
+jogo 269-c7r.c7 8388608 d8f0340b
+jogo 269-c8r.c8 8388608 2570b71b
+jogo 269-m1.m1 524288 f6819d00
+jogo 269-p1.p1 4194304 38e2005e
+jogo 269-p2.p2 4194304 6d13797c
+jogo 269-v1.v1 8388608 c659b34c
+jogo 269-v2.v2 8388608 dd903835
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

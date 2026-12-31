@@ -1,0 +1,19 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto breakrev
+jogo 245-c1.c1 4194304 68d4ae76
+jogo 245-c2.c2 4194304 fdee05cd
+jogo 245-c3.c3 4194304 645077f3
+jogo 245-c4.c4 4194304 63aeb74c
+jogo 245-c5.c5 4194304 b5f40e7f
+jogo 245-c6.c6 4194304 d0337328
+jogo 245-m1.m1 131072 00f31c66
+jogo 245-p1.p1 2097152 c828876d
+jogo 245-s1.s1 131072 e7660a5d
+jogo 245-v1.v1 4194304 e255446c
+jogo 245-v2.v2 4194304 9068198a
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

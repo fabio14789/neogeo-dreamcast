@@ -1,0 +1,25 @@
+# nada que venha da ROM, da BIOS ou de um disco
+roms/*
+!roms/LEIA.txt
+rom/
+build/
+gdi*/
+svc-*-menu*/
+SNK*/
+disco/
+gen/native.c
+gen/m68k_ops.c
+gen/program.bin
+gen/normal/
+*.7z
+*.zip
+*.rar
+*.tgz
+*.gdi
+*.iso
+*.raw
+*.bin
+*.BIN
+*.DAT
+!gen/roteiro.bin
+__pycache__/

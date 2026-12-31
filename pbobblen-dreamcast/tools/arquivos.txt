@@ -1,0 +1,21 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto pbobblen
+jogo 068-c1.c1 1048576 7f250f76
+jogo 068-c2.c2 1048576 20912873
+jogo 068-c3.c3 1048576 4b641ba1
+jogo 068-c4.c4 1048576 35072596
+jogo 068-v1.v1 1048576 2ced86df
+jogo 068-v2.v2 1048576 970851ab
+jogo d96-01.v3 1048576 0840cbc4
+jogo d96-02.c5 524288 e89ad494
+jogo d96-03.c6 524288 4b42d7eb
+jogo d96-04.s1 131072 9caae538
+jogo d96-05.v4 524288 0a548948
+jogo d96-06.m1 131072 f424368a
+jogo d96-07.ep1 524288 6102ca14
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

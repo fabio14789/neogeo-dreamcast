@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto rbffspec
+jogo 223-c1.c1 4194304 ebab05e2
+jogo 223-c2.c2 4194304 641868c3
+jogo 223-c3.c3 4194304 ca00191f
+jogo 223-c4.c4 4194304 1f23d860
+jogo 223-c5.c5 4194304 321e362c
+jogo 223-c6.c6 4194304 d8fcef90
+jogo 223-c7.c7 4194304 bc80dd2d
+jogo 223-c8.c8 4194304 5ad62102
+jogo 223-m1.m1 131072 3fee46bf
+jogo 223-p1.p1 1048576 f84a2d1d
+jogo 223-p2.sp2 4194304 addd8f08
+jogo 223-s1.s1 131072 7ecd6e8c
+jogo 223-v1.v1 4194304 76673869
+jogo 223-v2.v2 4194304 7a275acd
+jogo 223-v3.v3 4194304 5a797fd2
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

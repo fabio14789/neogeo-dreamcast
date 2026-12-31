@@ -1,0 +1,25 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto samsho3
+jogo 087-c1.c1 4194304 07a233bc
+jogo 087-c2.c2 4194304 7a413592
+jogo 087-c3.c3 4194304 8b793796
+jogo 087-c4.c4 4194304 728fbf11
+jogo 087-c5.c5 4194304 172ab180
+jogo 087-c6.c6 4194304 002ff8f3
+jogo 087-c7.c7 1048576 ae450e3d
+jogo 087-c8.c8 1048576 a9e82717
+jogo 087-epr.ep1 524288 23e09bb8
+jogo 087-epr.ep2 524288 256f5302
+jogo 087-epr.ep3 524288 bf2db5dd
+jogo 087-epr.ep4 524288 53e60c58
+jogo 087-m1.m1 131072 8e6440eb
+jogo 087-p5.p5 1048576 e86ca4af
+jogo 087-s1.s1 131072 74ec7d9f
+jogo 087-v1.v1 4194304 84bdd9a0
+jogo 087-v2.v2 2097152 ac0f261a
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

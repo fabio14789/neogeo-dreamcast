@@ -1,0 +1,19 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto mslug4
+jogo 263-c1.c1 8388608 84865f8a
+jogo 263-c2.c2 8388608 81df97f2
+jogo 263-c3.c3 8388608 1a343323
+jogo 263-c4.c4 8388608 942cfb44
+jogo 263-c5.c5 8388608 a748854f
+jogo 263-c6.c6 8388608 5c8ba116
+jogo 263-m1.m1 131072 46ac8228
+jogo 263-p1.p1 1048576 27e4def3
+jogo 263-p2.sp2 4194304 fdb7aed8
+jogo 263-v1.v1 8388608 01e9b9cd
+jogo 263-v2.v2 8388608 4ab2bf81
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

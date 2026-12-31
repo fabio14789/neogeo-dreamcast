@@ -1,0 +1,19 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto wjammers
+jogo 065-c1.c1 1048576 c7650204
+jogo 065-c2.c2 1048576 d9f3e71d
+jogo 065-c3.c3 1048576 40986386
+jogo 065-c4.c4 1048576 715e15ff
+jogo 065-m1.m1 131072 52c23cfc
+jogo 065-p1.p1 1048576 6692c140
+jogo 065-s1.s1 131072 074b5723
+jogo 065-v1.v1 1048576 ce8b3698
+jogo 065-v2.v2 1048576 659f9b96
+jogo 065-v3.v3 1048576 39f73061
+jogo 065-v4.v4 1048576 5dee7963
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

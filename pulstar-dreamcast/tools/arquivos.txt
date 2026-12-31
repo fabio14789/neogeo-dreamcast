@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto pulstar
+jogo 089-c1.c1 4194304 f4e97332
+jogo 089-c2.c2 4194304 836d14da
+jogo 089-c3.c3 4194304 913611c4
+jogo 089-c4.c4 4194304 44cef0e3
+jogo 089-c5.c5 4194304 89baa1d7
+jogo 089-c6.c6 4194304 b2594d56
+jogo 089-c7.c7 2097152 6a5618ca
+jogo 089-c8.c8 2097152 a223572d
+jogo 089-m1.m1 131072 ff3df7c7
+jogo 089-p1.p1 1048576 5e5847a2
+jogo 089-p2.sp2 2097152 028b774c
+jogo 089-s1.s1 131072 c79fc2c8
+jogo 089-v1.v1 4194304 6f726ecb
+jogo 089-v2.v2 4194304 9d2db551
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

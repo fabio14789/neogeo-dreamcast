@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto rbff2
+jogo 240-c1.c1 8388608 effac504
+jogo 240-c2.c2 8388608 ed182d44
+jogo 240-c3.c3 8388608 22e0330a
+jogo 240-c4.c4 8388608 c19a07eb
+jogo 240-c5.c5 8388608 244dff5a
+jogo 240-c6.c6 8388608 4609e507
+jogo 240-m1.m1 262144 ed482791
+jogo 240-p1.p1 1048576 80e41205
+jogo 240-p2.sp2 4194304 960aa88d
+jogo 240-s1.s1 131072 da3b40de
+jogo 240-v1.v1 4194304 f796265a
+jogo 240-v2.v2 4194304 2cb3f3bb
+jogo 240-v3.v3 4194304 8fe1367a
+jogo 240-v4.v4 2097152 996704d8
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

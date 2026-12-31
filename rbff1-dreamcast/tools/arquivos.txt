@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto rbff1
+jogo 069-c1.c1 4194304 e302f93c
+jogo 069-c2.c2 4194304 1053a455
+jogo 069-c3.c3 4194304 1c0fde2f
+jogo 069-c4.c4 4194304 a25fc3d0
+jogo 069-v1.v1 4194304 2bdbd4db
+jogo 069-v2.v2 4194304 a698a487
+jogo 095-c5.c5 4194304 8b9b65df
+jogo 095-c6.c6 4194304 3e164718
+jogo 095-c7.c7 2097152 ca605e12
+jogo 095-c8.c8 2097152 4e6beb6c
+jogo 095-m1.m1 131072 653492a7
+jogo 095-p1.p1 1048576 63b4d8ae
+jogo 095-p2.sp2 2097152 cc15826e
+jogo 095-s1.s1 131072 b6bf5e08
+jogo 095-v3.v3 4194304 189d1c6c
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

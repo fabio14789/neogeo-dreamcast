@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDI para CDI</title>
+<!-- SPDX-License-Identifier: GPL-3.0-only. Formato do CDI: cdi4dc, de SiZiOUS (GPL-3.0). -->
+<style>
+:root{--bg:#f4f5f2;--fg:#1d2321;--sub:#5b6660;--box:#fff;--line:#c9d0ca;--ac:#c2410c;--ok:#15703f;--er:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--fg:#e9eeea;--sub:#9ba8a1;--box:#1d2320;--line:#36403a;--ac:#fb8a4c;--ok:#5fd08f;--er:#ff8f85}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 64px}
+.topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:18px;margin:36px 0 8px}
+p{margin:12px 0;max-width:62ch}.sub{color:var(--sub)}
+#alvo{margin:28px 0 12px;padding:36px 20px;border:2px dashed var(--line);border-radius:12px;background:var(--box);text-align:center}
+#alvo.sobre{border-color:var(--ac)}
+#alvo p{margin:0 auto 16px}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:10px 18px;border:1px solid var(--line);background:none;color:inherit}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){button.pri{color:#1a0f08}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#idioma{padding:4px 12px;font-size:14px;flex:none}
+#lista{list-style:none;padding:0;margin:0}
+#lista li{padding:14px 0;border-bottom:1px solid var(--line)}
+.nome{font-weight:600;overflow-wrap:anywhere}
+.estado{color:var(--sub);font-size:15px}.ok{color:var(--ok)}.er{color:var(--er)}
+progress{width:100%;height:8px;accent-color:var(--ac);margin-top:6px}
+ul.nota{padding-left:20px;margin:8px 0}ul.nota li{margin:6px 0;max-width:62ch}
+code{font-size:.92em;background:var(--box);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+</style>
+</head>
+<body>
+<main>
+<div class="topo"><h1 data-t="titulo"></h1><button id="idioma"></button></div>
+<p class="sub" data-t="resumo"></p>
+<div id="alvo">
+<p data-t="arraste"></p>
+<button class="pri" id="escolher" data-t="escolher"></button>
+<input type="file" id="pasta" webkitdirectory multiple hidden>
+</div>
+<ul id="lista" aria-live="polite"></ul>
+<h2 data-t="usar"></h2>
+<ul class="nota"><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li></ul>
+</main>
+<script>
+'use strict';
+/* ---- conversao (tambem usada nos testes, fora do navegador) ---- */
+const Conv = (() => {
+  const BASE = 11702, VELHO = 451000, S = 2048;
+  const falha = c => { const e = new Error(c); e.codigo = c; throw e; };
+  const u32 = (b, p) => (b[p] | b[p + 1] << 8 | b[p + 2] << 16 | b[p + 3] << 24) >>> 0;
+  const le32 = (b, p, v) => { for (let i = 0; i < 4; i++) b[p + i] = v >>> 8 * i & 255; };
+  const be32 = (b, p, v) => { for (let i = 0; i < 4; i++) b[p + i] = v >>> 24 - 8 * i & 255; };
+  const both = (b, p, v) => { le32(b, p, v); be32(b, p + 4, v); };
+  const txt = (b, p, n) => { let s = ''; for (let i = 0; i < n; i++) s += String.fromCharCode(b[p + i]); return s; };
+  const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
+
+  /* gdi: texto; abre(nome) -> {size, ler(inicio, fim) -> Promise<Uint8Array>} ou nulo */
+  function faixas(gdi, abre) {
+    const t = [];
+    for (const l of gdi.split(/\r?\n/).slice(1)) {
+      const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(?:"([^"]+)"|(\S+))\s+(\d+)/.exec(l);
+      if (!m || m[3] !== '4' || +m[2] < 45000) continue;
+      const a = abre(m[5] || m[6]); if (!a) falha('faixa');
+      t.push({ ini: +m[2], tam: +m[4], a, off: +m[7] });
+    }
+    if (!t.length) falha('semdados');
+    return async (lba, n) => {
+      const f = t.filter(x => lba >= x.ini).pop(); if (!f) falha('outro');
+      const at = f.off + (lba - f.ini) * f.tam, b = await f.a.ler(at, Math.min(f.a.size, at + n * f.tam));
+      if (f.tam === S) return b;
+      const k = Math.floor(b.length / f.tam), o = new Uint8Array(k * S), p = f.tam === 2352 ? 16 : 8;
+      for (let i = 0; i < k; i++) o.set(b.subarray(i * f.tam + p, i * f.tam + p + S), i * S);
+      return o;
+    };
+  }
+  /* a ordem que o console desfaz ao ligar por CD (como o scramble do KallistiOS) */
+  function embaralha(d) {
+    const o = new Uint8Array(d.length); let s = d.length & 0xffff, at = 0, w = 0, n = d.length;
+    for (let t = 2097152; t >= 32; t >>= 1) while (n >= t) {
+      const k = t / 32, idx = Uint32Array.from({ length: k }, (_, i) => i);
+      for (let i = k - 1; i >= 0; i--) {
+        s = s * 2109 + 9273 & 0x7fff; const x = Math.floor((s + 0xc000 & 0xffff) * i / 65536), z = idx[i];
+        idx[i] = idx[x]; idx[x] = z; const p = at + 32 * idx[i]; o.set(d.subarray(p, p + 32), w); w += 32;
+      }
+      n -= t; at += t;
+    }
+    o.set(d.subarray(at), w); return o;
+  }
+  async function montaIso(gdi, abre) {
+    const le = faixas(gdi, abre), cab = new Uint8Array(24 * S), h = await le(45000, 21), pvd = 16 * S;
+    if (h.length < 21 * S || txt(h, 0, 16) !== 'SEGA SEGAKATANA ') falha('outro');
+    cab.set(h);
+    const nome = txt(cab, 0x80, 128).trim();
+    if (txt(cab, pvd, 6) !== '\x01CD001' || u32(cab, pvd + 158) !== 45020) falha('outro');
+    const r = 20 * S, arq = {}; let p = r;
+    while (cab[p]) { const n = txt(cab, p + 33, cab[p + 32]); if (n.length > 1) arq[n.split(';')[0]] = [p, u32(cab, p + 2), u32(cab, p + 10)]; p += cab[p]; }
+    const nomes = Object.keys(arq);
+    if (nomes.length > 2 && nomes.some(n => /^J\d+\.DAT/.test(n))) falha('coletanea');
+    const dat = nomes.find(n => n.endsWith('.DAT') && arq[n][1] === VELHO);
+    if (nomes.length !== 2 || !arq['1ST_READ.BIN'] || !dat) falha('outro');
+    const [pr, lb, tb] = arq['1ST_READ.BIN'], [dr, ld, td] = arq[dat], cheio = v => Math.ceil(v / S);
+    const prog = (await le(lb, cheio(tb))).slice(0, tb), dados = await le(ld, cheio(td));
+    if (prog.length !== tb || dados.length < td) falha('incompleto');
+    const aProg = BASE + 24, aDat = Math.ceil((aProg + cheio(tb)) / 32) * 32; let vezes = 0;
+    for (let i = 0; i + 4 <= tb; i += 4) if (u32(prog, i) === VELHO + 150) { le32(prog, i, aDat + 150); vezes++; }
+    if (vezes < 1 || vezes > 8) falha('outro');
+    if (txt(cab, 0x25, 6) === 'GD-ROM') cab[0x25] = 67;
+    const total = aDat - BASE + cheio(td) + 300;
+    both(cab, pvd + 80, total);
+    le32(cab, pvd + 140, BASE + 18); be32(cab, pvd + 148, BASE + 19); le32(cab, 18 * S + 2, BASE + 20); be32(cab, 19 * S + 2, BASE + 20);
+    for (const [q, l] of [[pvd + 156, BASE + 20], [r, BASE + 20], [r + cab[r], BASE + 20], [pr, aProg], [dr, aDat]]) both(cab, q + 2, l);
+    const iso = new Uint8Array(total * S);
+    iso.set(cab); iso.set(embaralha(prog), 24 * S); iso.set(dados, (aDat - BASE) * S);
+    return { nome, iso };
+  }
+  const F = new Uint8Array(256), B = new Uint8Array(256), E = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const j = (i << 1 ^ (i & 128 ? 0x11d : 0)) & 255; F[i] = j; B[i ^ j] = i; let x = i;
+    for (let k = 0; k < 8; k++) x = x >>> 1 ^ (x & 1 ? 0xd8018001 : 0);
+    E[i] = x;
+  }
+  /* Mode 2 Form 1, 2336 bytes: subcabecalho zerado (como no cdi4dc), dados, EDC e ECC */
+  function setores(d) {
+    const n = d.length / S, o = new Uint8Array(n * 2336), s = new Uint8Array(2340);
+    const ecc = (maj, mi, mm, inc, at) => {
+      const tam = maj * mi;
+      for (let m = 0; m < maj; m++) {
+        let ix = (m >> 1) * mm + (m & 1), a = 0, b = 0;
+        for (let k = 0; k < mi; k++) { const t = s[ix]; ix += inc; if (ix >= tam) ix -= tam; a = F[a ^ t]; b ^= t; }
+        a = B[F[a] ^ b]; s[at + m] = a; s[at + maj + m] = a ^ b;
+      }
+    };
+    for (let i = 0; i < n; i++) {
+      s.fill(0); s.set(d.subarray(i * S, i * S + S), 12); let c = 0;
+      for (let k = 4; k < 2060; k++) c = c >>> 8 ^ E[(c ^ s[k]) & 255];
+      le32(s, 2060, c); ecc(86, 24, 2, 86, 2064); ecc(52, 43, 86, 88, 2236);
+      o.set(s.subarray(4), i * 2336);
+    }
+    return o;
+  }
+  /* o indice do CDI (versao 3.5), igual ao do cdi4dc; n: setores da faixa de dados */
+  function rodape(n, vol) {
+    const L = [], bloco = (tam, ...v) => { const b = new Uint8Array(tam); for (const [at, x] of v) b.set(x, at); return b; };
+    const d = v => { const b = new Uint8Array(4); le32(b, 0, v); return b; }, ff = k => new Uint8Array(k).fill(255), arq = bytes('disc.cdi');
+    const m = [0, 0, 1, 0, 0, 0, 255, 255, 255, 255], ini = () => L.push(Uint8Array.from([...m, ...m, 0xab, 0, 0x10, 2, arq.length, ...arq]), bloco(31, [11, [2]], [22, [0x80, 0x40, 0x7e, 5]], [29, [0x98]]));
+    const comum = [[0, [2]], [2, [0x96]], [0x5a, ff(8)], [0x62, [1]], [0x66, [0x80]], [0x6a, [2]], [0x6e, [0x10]], [0x72, [0x44, 0xac]], [0xa0, ff(4)]];
+    L.push(Uint8Array.from([2, 0, 1, 0, 0, 0, 0, 0])); ini();
+    L.push(bloco(195, ...comum, [6, d(302)], [0x24, d(452)], [0x38, [2]], [0x41, d(452)], [0xbd, [1]])); ini();
+    L.push(bloco(195, ...comum, [6, d(n)], [0x10, [2]], [0x18, [1]], [0x20, d(BASE)], [0x24, d(n + 150)], [0x38, [1]], [0x3c, [4]], [0x41, d(n + 150)], [0xb0, [2]], [0xb8, d(BASE)])); ini();
+    L.push(d(301 + BASE + n - 1 - 150), Uint8Array.of(vol.length), vol, bloco(42, [1, [1]], [5, [1]], [0x26, [6]], [0x29, [0x80]]));
+    L.push(d(L.reduce((a, x) => a + x.length, 0) + 4)); return L;
+  }
+  async function converte(gdi, abre, aviso) {
+    const { nome, iso } = await montaIso(gdi, abre), L = [new Uint8Array(352800 + 710304)];
+    const g1 = new Uint8Array(2336); g1[2] = g1[6] = 0x20; g1.set([0x3f, 0x13, 0xb0, 0xbe], 0x91c);
+    const x = new Uint8Array(S); x.set([84, 68, 73, 1, 80, 1, 2, 2, 2, 128, 255, 255, 255]); const g2 = setores(x);
+    for (let i = 0; i < 75; i++) L.push(g1);
+    for (let i = 0; i < 75; i++) L.push(g2);
+    for (let i = 0; i < iso.length; i += S * 1024) { L.push(setores(iso.subarray(i, i + S * 1024))); await aviso(Math.min(1, (i + S * 1024) / iso.length)); }
+    L.push(g1, g1, ...rodape(iso.length / S + 2, iso.slice(0x8028, 0x8048)));
+    return { nome, partes: L };
+  }
+  return { converte };
+})();
+if (typeof module !== 'undefined') module.exports = Conv;
+
+/* ---- pagina ---- */
+if (typeof document !== 'undefined') {
+  const T = {
+    pt: {
+      troca: 'English', titulo: 'GDI para CDI', resumo: 'Converte os ports de Neo Geo para Dreamcast deste projeto de GDI para CDI, para quem usa USB-GDROM. Tudo acontece no seu computador: nenhum arquivo é enviado para a internet.',
+      arraste: 'Arraste para cá a pasta do jogo, com o arquivo .gdi e as faixas dentro. Pode ser também uma pasta com vários jogos.', escolher: 'Escolher pasta',
+      usar: 'Depois de converter', n1: '<b>USB-GDROM:</b> copie o arquivo .cdi para o seu USB ou HD, como faz com os outros jogos.', n2: '<b>GDEMU:</b> não precisa converter; o GDI é a melhor opção. Se quiser usar o CDI, ponha em uma pasta numerada com o nome <code>disc.cdi</code>.',
+      n3: '<b>Gravar em CD:</b> não é recomendado. O leitor do console é lento para estes jogos, e um teste em CD gravado mostrou falhas na imagem.', n4: '<b>Só serve para os jogos separados deste projeto.</b> Coletâneas, jogos comerciais e ports de Atomiswave não são aceitos.',
+      lendo: 'Lendo...', conv: 'Convertendo...', pronto: 'Pronto', baixar: 'Baixar de novo', semgdi: 'Não achei nenhum arquivo .gdi nessa pasta. Escolha a pasta que tem o disc.gdi e as faixas (track).',
+      faixa: 'Falta uma faixa (track) que o .gdi pede. Escolha a pasta inteira do jogo.', semdados: 'O arquivo .gdi não tem a faixa de dados do jogo.', incompleto: 'A faixa do jogo está cortada. Copie ou baixe o GDI de novo.',
+      coletanea: 'Coletâneas não cabem em um CDI. Converta os jogos separados.', outro: 'Este disco não é um dos ports separados de Neo Geo deste projeto, então não dá para converter aqui.', geral: 'Não consegui converter: '
+    },
+    en: {
+      troca: 'Português', titulo: 'GDI to CDI', resumo: 'Converts this project’s Neo Geo ports for Dreamcast from GDI to CDI, for USB-GDROM users. Everything happens on your computer: no file is uploaded.',
+      arraste: 'Drop the game folder here, with the .gdi file and its tracks inside. A folder with several games also works.', escolher: 'Choose folder',
+      usar: 'After converting', n1: '<b>USB-GDROM:</b> copy the .cdi file to your USB drive or hard disk, as you do with other games.', n2: '<b>GDEMU:</b> there is no need to convert; GDI is the best option. If you want the CDI anyway, put it in a numbered folder and name it <code>disc.cdi</code>.',
+      n3: '<b>Burning to CD-R:</b> not recommended. The console’s drive is slow for these games, and a test on a burned CD showed graphics glitches.', n4: '<b>Only this project’s individual games are supported.</b> Collections, commercial games and Atomiswave ports are not accepted.',
+      lendo: 'Reading...', conv: 'Converting...', pronto: 'Done', baixar: 'Download again', semgdi: 'No .gdi file found in that folder. Choose the folder that holds disc.gdi and its tracks.',
+      faixa: 'A track listed in the .gdi is missing. Choose the whole game folder.', semdados: 'The .gdi file has no game data track.', incompleto: 'The game track is truncated. Copy or download the GDI again.',
+      coletanea: 'Collections do not fit in a CDI. Convert the individual games.', outro: 'This disc is not one of this project’s individual Neo Geo ports, so it cannot be converted here.', geral: 'Could not convert: '
+    }
+  };
+  const $ = i => document.getElementById(i); let L = (navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  const textos = () => { document.documentElement.lang = L === 'pt' ? 'pt-BR' : 'en'; document.title = T[L].titulo; document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = T[L][e.dataset.t]; }); $('idioma').textContent = T[L].troca; };
+  $('idioma').onclick = () => { L = L === 'pt' ? 'en' : 'pt'; textos(); }; textos();
+  const linha = nome => { const li = document.createElement('li'), n = document.createElement('div'), e = document.createElement('div'); n.className = 'nome'; n.textContent = nome; e.className = 'estado'; li.append(n, e); $('lista').append(li); return { li, n, e }; };
+  const respira = () => new Promise(r => setTimeout(r));
+  async function converteTodos(fs) {                                    /* fs: [{caminho, file}] */
+    $('escolher').disabled = true; $('lista').textContent = '';
+    const gdis = fs.filter(f => /\.gdi$/i.test(f.caminho)).sort((a, b) => a.caminho.localeCompare(b.caminho));
+    if (!gdis.length) { const l = linha(''); l.e.textContent = T[L].semgdi; l.e.classList.add('er'); }
+    for (const g of gdis) {
+      const dir = g.caminho.slice(0, g.caminho.lastIndexOf('/') + 1), l = linha(g.caminho), pr = document.createElement('progress'); pr.value = 0; l.li.append(pr); l.e.textContent = T[L].lendo;
+      try {
+        await respira();
+        const abre = n => { const f = fs.find(x => x.caminho.toLowerCase() === (dir + n).toLowerCase()); return f && { size: f.file.size, ler: async (a, b) => new Uint8Array(await f.file.slice(a, b).arrayBuffer()) }; };
+        const r = await Conv.converte(await g.file.text(), abre, async p => { l.e.textContent = T[L].conv; pr.value = p; await respira(); });
+        const url = URL.createObjectURL(new Blob(r.partes, { type: 'application/octet-stream' })), nome = r.nome.replace(/[^\w .-]/g, '') + '.cdi';
+        const baixa = () => { const a = document.createElement('a'); a.href = url; a.download = nome; document.body.append(a); a.click(); a.remove(); };
+        const b = document.createElement('button'); b.textContent = T[L].baixar; b.onclick = baixa; pr.replaceWith(b); b.style.marginTop = '8px';
+        l.n.textContent = nome; l.e.textContent = T[L].pronto; l.e.classList.add('ok'); baixa();
+      } catch (x) { pr.remove(); l.e.textContent = T[L][x.codigo] || T[L].geral + x.message; l.e.classList.add('er'); }
+    }
+    $('escolher').disabled = false;
+  }
+  $('escolher').onclick = () => $('pasta').click();
+  $('pasta').onchange = e => { const v = [...e.target.files].map(f => ({ caminho: f.webkitRelativePath || f.name, file: f })); e.target.value = ''; if (v.length) converteTodos(v); };
+  const anda = async (en, base, out) => {
+    if (en.isFile) out.push({ caminho: base + en.name, file: await new Promise((a, b) => en.file(a, b)) });
+    else { const r = en.createReader(); for (;;) { const v = await new Promise((a, b) => r.readEntries(a, b)); if (!v.length) break; for (const x of v) await anda(x, base + en.name + '/', out); } }
+  };
+  const alvo = $('alvo');
+  document.addEventListener('dragover', e => { e.preventDefault(); alvo.classList.add('sobre'); });
+  document.addEventListener('dragleave', e => { if (!e.relatedTarget) alvo.classList.remove('sobre'); });
+  document.addEventListener('drop', async e => {
+    e.preventDefault(); alvo.classList.remove('sobre'); if ($('escolher').disabled) return;
+    const es = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean), out = [];
+    for (const x of es) await anda(x, '', out);
+    converteTodos(out);
+  });
+}
+</script>
+</body>
+</html>

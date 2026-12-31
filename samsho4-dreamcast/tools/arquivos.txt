@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto samsho4
+jogo 222-c1.c1 4194304 68f2ed95
+jogo 222-c2.c2 4194304 a6e9aff0
+jogo 222-c3.c3 4194304 c91b40f4
+jogo 222-c4.c4 4194304 359510a4
+jogo 222-c5.c5 4194304 9cfbb22d
+jogo 222-c6.c6 4194304 685efc32
+jogo 222-c7.c7 4194304 d0f86f0d
+jogo 222-c8.c8 4194304 adfc50e3
+jogo 222-m1.m1 131072 7615bc1b
+jogo 222-p1.p1 1048576 1a5cb56d
+jogo 222-p2.sp2 4194304 b023cd8b
+jogo 222-s1.s1 131072 8d3d3bf9
+jogo 222-v1.v1 4194304 7d6ba95f
+jogo 222-v2.v2 4194304 6c33bb5d
+jogo 222-v3.v3 2097152 831ea8c0
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

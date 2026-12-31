@@ -1,0 +1,11 @@
+/roms/
+/registro/
+*.7z
+*.zip
+*.rar
+*.tgz
+*.gdi
+*.cdi
+__pycache__/
+*.iso
+*.raw

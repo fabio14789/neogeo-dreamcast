@@ -1,0 +1,18 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto sengoku3
+jogo 261-c1.c1 8388608 ded84d9c
+jogo 261-c2.c2 8388608 b8eb4348
+jogo 261-c3.c3 8388608 84e2034a
+jogo 261-c4.c4 8388608 0b45ae53
+jogo 261-m1.m1 524288 7d501c39
+jogo 261-ph1.p1 2097152 e0d4bc0a
+jogo 261-v1.v1 4194304 64c30081
+jogo 261-v2.v2 4194304 392a9c47
+jogo 261-v3.v3 4194304 c1a7ebe3
+jogo 261-v4.v4 2097152 9000d085
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

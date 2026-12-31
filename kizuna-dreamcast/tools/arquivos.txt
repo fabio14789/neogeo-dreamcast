@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto kizuna
+jogo 059-c1.c1 2097152 763ba611
+jogo 059-c2.c2 2097152 e05e8ca6
+jogo 059-c5.c5 2097152 59013f9e
+jogo 059-c6.c6 2097152 1c8d5def
+jogo 059-c7.c7 2097152 c88f7035
+jogo 059-c8.c8 2097152 484ce3ba
+jogo 059-v1.v1 2097152 530c50fd
+jogo 059-v3.v3 2097152 7038c2f9
+jogo 216-c3.c3 4194304 665c9f16
+jogo 216-c4.c4 4194304 7f5d03db
+jogo 216-m1.m1 131072 1b096820
+jogo 216-p1.p1 2097152 75d2b3de
+jogo 216-s1.s1 131072 efdc72d7
+jogo 216-v2.v2 2097152 03667a8d
+jogo 216-v4.v4 2097152 31b99bd6
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

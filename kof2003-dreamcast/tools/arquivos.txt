@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto kof2003
+jogo 271-c1d.c1 8388608 e42fc226
+jogo 271-c2d.c2 8388608 1b5e3b58
+jogo 271-c3d.c3 8388608 d334fdd9
+jogo 271-c4d.c4 8388608 0d457699
+jogo 271-c5d.c5 8388608 8a91aae4
+jogo 271-c6d.c6 8388608 9f8674b8
+jogo 271-c7d.c7 8388608 8ee6b43c
+jogo 271-c8d.c8 8388608 6d8d2d60
+jogo 271-m1d.m1 524288 cc8b54c0
+jogo 271-p1c.p1 4194304 530ecc14
+jogo 271-p2c.p2 4194304 fd568da9
+jogo 271-p3c.p3 1048576 aec5b4a9
+jogo 271-s1d.s1 524288 3230e10f
+jogo 271-v1d.v1 8388608 dd6c6a85
+jogo 271-v2d.v2 8388608 0e84f8c1
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

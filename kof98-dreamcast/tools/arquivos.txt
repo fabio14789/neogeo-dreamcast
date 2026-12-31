@@ -1,0 +1,24 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto kof98
+jogo 242-c1.c1 8388608 e564ecd6
+jogo 242-c2.c2 8388608 bd959b60
+jogo 242-c3.c3 8388608 22127b4f
+jogo 242-c4.c4 8388608 0b4fa044
+jogo 242-c5.c5 8388608 9d10bed3
+jogo 242-c6.c6 8388608 da07b6a2
+jogo 242-c7.c7 8388608 f6d7a38a
+jogo 242-c8.c8 8388608 c823e045
+jogo 242-m1.m1 262144 4ef7016b
+jogo 242-p1.p1 2097152 8893df89
+jogo 242-p2.sp2 4194304 980aba4c
+jogo 242-s1.s1 131072 7f7b4805
+jogo 242-v1.v1 4194304 b9ea8051
+jogo 242-v2.v2 4194304 cc11106e
+jogo 242-v3.v3 4194304 044ea4e1
+jogo 242-v4.v4 4194304 7985ea30
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

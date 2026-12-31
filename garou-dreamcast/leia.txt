@@ -1,0 +1,103 @@
+GAROU: MARK OF THE WOLVES NO DREAMCAST - COMO COMPILAR
+
+Este codigo nao traz ROM nem BIOS. Use as suas, e nao publique os discos prontos: eles levam o jogo dentro.
+
+1) PREPARAR O COMPUTADOR (so na primeira vez)
+
+   No Windows, abra o PowerShell como administrador e digite:
+       wsl --install -d Ubuntu
+   Reinicie, abra o Ubuntu e instale os programas:
+       sudo apt update
+       sudo apt install -y build-essential git python3 python3-numpy texinfo libjpeg-dev libpng-dev libelf-dev
+
+   Depois instale o KallistiOS, que e o compilador do Dreamcast (demora; o make baixa e compila tudo):
+       sudo mkdir -p /opt/toolchains/dc && sudo chown $USER /opt/toolchains/dc
+       cd /opt/toolchains/dc
+       git clone https://github.com/KallistiOS/KallistiOS.git kos
+       cd kos
+       git checkout 705c862957b2f6091a6ce4784943744daecc3e2b
+       cd utils/kos-chain
+       make toolchain_profile=legacy
+       cd ../..
+       cp doc/environ.sh.sample environ.sh
+       source environ.sh
+       make
+
+   Essa e a versao usada nos discos testados (KallistiOS 2.3.0, GCC 13.2.0, o perfil "legacy").
+   Para saber se deu certo:
+       /opt/toolchains/dc/sh-elf/bin/sh-elf-gcc --version
+
+2) ONDE POR A ROM E A BIOS
+
+   Dentro da pasta  roms  deste jogo:
+       garou.7z ou garou.zip    a ROM do jogo
+       neogeo.7z ou neogeo.zip    a BIOS
+
+   Nao precisa abrir os pacotes. Arquivos soltos tambem servem. Se voce vai compilar varios jogos, pode criar uma pasta
+   roms  ao lado das pastas dos jogos e deixar tudo la, com a BIOS uma vez so.
+
+   O que vale e o conteudo, entao o pacote do FBNeo ou do MAME serve se tiver estes arquivos:
+
+   ROM:
+       253-c1.c1              8388608 bytes   CRC 0603e046
+       253-c2.c2              8388608 bytes   CRC 0917d2a4
+       253-c3.c3              8388608 bytes   CRC 6737c92d
+       253-c4.c4              8388608 bytes   CRC 5ba92ec6
+       253-c5.c5              8388608 bytes   CRC 3eab5557
+       253-c6.c6              8388608 bytes   CRC 308d098b
+       253-c7.c7              8388608 bytes   CRC c0e995ae
+       253-c8.c8              8388608 bytes   CRC 21a11303
+       253-ep1.p1             2097152 bytes   CRC ea3171a4
+       253-ep2.p2             2097152 bytes   CRC 382f704b
+       253-ep3.p3             2097152 bytes   CRC e395bfdd
+       253-ep4.p4             2097152 bytes   CRC da92c08e
+       253-m1.m1               262144 bytes   CRC 36a806be
+       253-v1.v1              4194304 bytes   CRC 263e388c
+       253-v2.v2              4194304 bytes   CRC 2c6bc7be
+       253-v3.v3              4194304 bytes   CRC 0425b27d
+       253-v4.v4              4194304 bytes   CRC a54be8a9
+       kf.neo-sma              262144 bytes   CRC 98bc93dc
+
+   BIOS:
+       neo-epo.bin             131072 bytes   CRC d27a71f1
+       neo-po.bin              131072 bytes   CRC 16d0c132
+       sfix.sfix               131072 bytes   CRC c2ea0cfd
+       sp-j2.sp1               131072 bytes   CRC acede59c
+       sp-s3.sp1               131072 bytes   CRC 91b64be3
+       sp-u2.sp1               131072 bytes   CRC e72943de
+
+3) COMPILAR
+
+   No Ubuntu, entre na pasta do jogo e rode. A unidade C: do Windows fica em /mnt/c. Exemplo:
+       cd /mnt/c/ports/garou-dreamcast
+       bash compilar.sh
+
+   O disco sai na pasta  gdi.
+   Copie essa pasta inteira (disc.gdi e track01 a track04) para uma pasta numerada do cartao do GDEMU.
+
+   Mudou o codigo em src? Rode o mesmo comando: so o que mudou e compilado de novo.
+   Para comecar do zero:
+       bash compilar.sh limpar
+
+
+ONDE MEXER
+
+   src/main_dc.c      video, leitura do disco, controle, VMU e atalhos
+   src/cfgtela.h      tela de configuracao (MVS ou AES, regiao, botoes)
+   src/neo.c          a placa do Neo Geo: memoria, bancos e protecao
+   src/sound.c        Z80 e YM2610
+   src/m68k.c         processador 68000
+   src/vmulogo.h      desenho do VMU, feito por tools/mkvmu.py
+   tools/mkrom.py     le a ROM; tools/mkdata.py monta os dados do disco; tools/mkdisc.py monta o GDI
+   tools/gen68k.py    converte o programa do jogo para C
+   gen/hist.txt       enderecos do programa mais usados, medidos em partidas; dizem o que vale a pena converter
+
+
+ERROS COMUNS
+
+   "FALTAM ARQUIVOS"          a ROM ou a BIOS nao esta na pasta roms, ou e de outra versao. A mensagem diz quais.
+   "nao achei o KallistiOS"   ele nao esta em /opt/toolchains/dc. Se estiver em outra pasta:
+                                  DC=/caminho/dc bash compilar.sh
+   "nao consegui abrir ..."   abra o .7z com o 7-Zip e ponha os arquivos soltos na pasta roms.
+   avisos "warning"           sao normais; so "error" e "ERRO" param a compilacao.
+   mudou algo e nao aparece   bash compilar.sh limpar    e depois    bash compilar.sh

@@ -1,0 +1,19 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto preisle2
+jogo 255-c1.c1 8388608 ea06000b
+jogo 255-c2.c2 8388608 04e67d79
+jogo 255-c3.c3 8388608 60e31e08
+jogo 255-c4.c4 8388608 40371d69
+jogo 255-c5.c5 8388608 0b2e6adf
+jogo 255-c6.c6 8388608 b001bdd3
+jogo 255-m1.m1 131072 8efd4014
+jogo 255-p1.p1 1048576 dfa3c0f3
+jogo 255-p2.sp2 4194304 42050b80
+jogo 255-v1.v1 4194304 5a14543d
+jogo 255-v2.v2 2097152 6610d91a
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto shocktro
+jogo 238-c1.c1 4194304 90c6a181
+jogo 238-c2.c2 4194304 888720f0
+jogo 238-c3.c3 4194304 2c393aa3
+jogo 238-c4.c4 4194304 b9e909eb
+jogo 238-c5.c5 4194304 c22c68eb
+jogo 238-c6.c6 4194304 119323cd
+jogo 238-c7.c7 4194304 a72ce7ed
+jogo 238-c8.c8 4194304 1c7c2efb
+jogo 238-m1.m1 131072 075b9518
+jogo 238-p2.sp2 4194304 5b4a09c5
+jogo 238-pg1.p1 1048576 efedf8dc
+jogo 238-s1.s1 131072 1f95cedb
+jogo 238-v1.v1 4194304 260c0bef
+jogo 238-v2.v2 2097152 4ad7d59e
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

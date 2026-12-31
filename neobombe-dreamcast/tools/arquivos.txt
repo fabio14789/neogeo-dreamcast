@@ -1,0 +1,17 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto neobombe
+jogo 093-c1.c1 4194304 d1f328f8
+jogo 093-c2.c2 4194304 82c49540
+jogo 093-c3.c3 524288 e37578c5
+jogo 093-c4.c4 524288 59826783
+jogo 093-m1.m1 131072 e81e780b
+jogo 093-p1.p1 1048576 a1a71d0d
+jogo 093-s1.s1 131072 4b3fa119
+jogo 093-v1.v1 4194304 02abd4b0
+jogo 093-v2.v2 2097152 a92b8b3d
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

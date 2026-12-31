@@ -1,0 +1,17 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto sonicwi2
+jogo 075-c1.c1 2097152 3278e73e
+jogo 075-c2.c2 2097152 fe6355d6
+jogo 075-c3.c3 2097152 c1b438f1
+jogo 075-c4.c4 2097152 1f777206
+jogo 075-m1.m1 131072 bb828df1
+jogo 075-p1.p1 2097152 92871738
+jogo 075-s1.s1 131072 c9eec367
+jogo 075-v1.v1 2097152 7577e949
+jogo 075-v2.v2 1048576 021760cd
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

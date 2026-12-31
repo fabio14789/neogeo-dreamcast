@@ -1,0 +1,21 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto fatfursp
+jogo 058-c1.c1 2097152 044ab13c
+jogo 058-c2.c2 2097152 11e6bf96
+jogo 058-c3.c3 2097152 6f7938d5
+jogo 058-c4.c4 2097152 4ad066ff
+jogo 058-c5.c5 2097152 49c5e0bf
+jogo 058-c6.c6 2097152 8ff1f43d
+jogo 058-m1.m1 131072 ccc5186e
+jogo 058-p1.p1 1048576 2f585ba2
+jogo 058-p2.sp2 524288 d7c71a6b
+jogo 058-s1.s1 131072 2df03197
+jogo 058-v1.v1 2097152 55d7ce84
+jogo 058-v2.v2 2097152 ee080b10
+jogo 058-v3.v3 1048576 f9eb3d4a
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

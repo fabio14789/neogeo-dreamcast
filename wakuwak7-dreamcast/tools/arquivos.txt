@@ -1,0 +1,20 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto wakuwak7
+jogo 225-c1.c1 4194304 ee4fea54
+jogo 225-c2.c2 4194304 0c549e2d
+jogo 225-c3.c3 4194304 af0897c0
+jogo 225-c4.c4 4194304 4c66527a
+jogo 225-c5.c5 4194304 8ecea2b5
+jogo 225-c6.c6 4194304 0eb11a6d
+jogo 225-m1.m1 131072 0634bba6
+jogo 225-p1.p1 1048576 b14da766
+jogo 225-p2.sp2 2097152 fe190665
+jogo 225-s1.s1 131072 71c4b4b5
+jogo 225-v1.v1 4194304 6195c6b4
+jogo 225-v2.v2 4194304 6159c5fe
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

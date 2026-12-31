@@ -1,0 +1,24 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto kof99
+jogo 251-c1.c1 8388608 0f9e93fe
+jogo 251-c2.c2 8388608 e71e2ea3
+jogo 251-c3.c3 8388608 238755d2
+jogo 251-c4.c4 8388608 438c8b22
+jogo 251-c5.c5 8388608 0b0abd0a
+jogo 251-c6.c6 8388608 65bbf281
+jogo 251-c7.c7 8388608 ff65f62e
+jogo 251-c8.c8 8388608 8d921c68
+jogo 251-m1.m1 131072 5e74539c
+jogo 251-p1.p1 4194304 006e4532
+jogo 251-p2.p2 4194304 90175f15
+jogo 251-v1.v1 4194304 ef2eecc8
+jogo 251-v2.v2 4194304 73e211ca
+jogo 251-v3.v3 4194304 821901da
+jogo 251-v4.v4 2097152 b49e6178
+jogo ka.neo-sma 262144 7766d09e
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto svcsplus/svc
+jogo svc-c1.bin 8388608 a7826b89
+jogo svc-c2.bin 8388608 ed3c2089
+jogo svc-c3.bin 8388608 71ed8063
+jogo svc-c4.bin 8388608 250bde2d
+jogo svc-c5.bin 8388608 9817c082
+jogo svc-c6.bin 8388608 2bc0307f
+jogo svc-c7.bin 8388608 4358d7b9
+jogo svc-c8.bin 8388608 366deee5
+jogo 269-m1.m1 524288 f6819d00
+jogo svc-p1sp.bin 4194304 2601902f
+jogo svc-p2sp.bin 4194304 0ca13305
+jogo svc-s1sp.bin 131072 233d6439
+jogo 269-v1.v1 8388608 c659b34c
+jogo 269-v2.v2 8388608 dd903835
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

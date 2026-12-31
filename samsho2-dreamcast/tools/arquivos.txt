@@ -1,0 +1,23 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto samsho2
+jogo 063-c1.c1 2097152 86cd307c
+jogo 063-c2.c2 2097152 cdfcc4ca
+jogo 063-c3.c3 2097152 7a63ccc7
+jogo 063-c4.c4 2097152 751025ce
+jogo 063-c5.c5 2097152 20d3a475
+jogo 063-c6.c6 2097152 ae4c0a88
+jogo 063-c7.c7 2097152 2df3cbcf
+jogo 063-c8.c8 2097152 1ffc6dfa
+jogo 063-m1.m1 131072 56675098
+jogo 063-p1.p1 2097152 22368892
+jogo 063-s1.s1 131072 64a5cd66
+jogo 063-v1.v1 2097152 37703f91
+jogo 063-v2.v2 2097152 0142bde8
+jogo 063-v3.v3 2097152 d07fa5ca
+jogo 063-v4.v4 1048576 24aab4bb
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

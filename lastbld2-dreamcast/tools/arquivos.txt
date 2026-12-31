@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto lastbld2
+jogo 243-c1.c1 8388608 5839444d
+jogo 243-c2.c2 8388608 dd087428
+jogo 243-c3.c3 8388608 6054cbe0
+jogo 243-c4.c4 8388608 8bd2a9d2
+jogo 243-c5.c5 8388608 6a503dcf
+jogo 243-c6.c6 8388608 ec9c36d0
+jogo 243-m1.m1 131072 acf12d10
+jogo 243-pg1.p1 1048576 af1e6554
+jogo 243-pg2.sp2 4194304 add4a30b
+jogo 243-s1.s1 131072 c9cd2298
+jogo 243-v1.v1 4194304 f7ee6fbb
+jogo 243-v2.v2 4194304 aa9e4df6
+jogo 243-v3.v3 4194304 4ac750b2
+jogo 243-v4.v4 4194304 f5c64ba6
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

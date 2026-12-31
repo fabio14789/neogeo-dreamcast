@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto blazstar
+jogo 239-c1.c1 4194304 84f6d584
+jogo 239-c2.c2 4194304 05a0cb22
+jogo 239-c3.c3 4194304 5fb69c9e
+jogo 239-c4.c4 4194304 0be028c4
+jogo 239-c5.c5 4194304 74bae5f8
+jogo 239-c6.c6 4194304 4e0700d2
+jogo 239-c7.c7 4194304 010ff4fd
+jogo 239-c8.c8 4194304 db60460e
+jogo 239-m1.m1 131072 d31a3aea
+jogo 239-p1.p1 1048576 183682f8
+jogo 239-p2.sp2 2097152 9a9f4154
+jogo 239-s1.s1 131072 d56cb498
+jogo 239-v1.v1 4194304 1b8d5bf7
+jogo 239-v2.v2 4194304 74cf0a70
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de

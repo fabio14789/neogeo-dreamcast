@@ -1,0 +1,22 @@
+# arquivos que o jogo precisa: tipo, nome, bytes, CRC-32. So a lista; os arquivos nao acompanham o codigo.
+conjunto ninjamas
+jogo 217-c1.c1 4194304 5fe97bc4
+jogo 217-c2.c2 4194304 886e0d66
+jogo 217-c3.c3 4194304 59e8525f
+jogo 217-c4.c4 4194304 8521add2
+jogo 217-c5.c5 4194304 fb1896e5
+jogo 217-c6.c6 4194304 1c98c54b
+jogo 217-c7.c7 4194304 8b0ede2e
+jogo 217-c8.c8 4194304 a085bb61
+jogo 217-m1.m1 131072 d00fb2af
+jogo 217-p1.p1 1048576 3e97ed69
+jogo 217-p2.sp2 2097152 191fca88
+jogo 217-s1.s1 131072 8ff782f0
+jogo 217-v1.v1 4194304 1c34e013
+jogo 217-v2.v2 2097152 22f1c681
+bios neo-epo.bin 131072 d27a71f1
+bios neo-po.bin 131072 16d0c132
+bios sfix.sfix 131072 c2ea0cfd
+bios sp-j2.sp1 131072 acede59c
+bios sp-s3.sp1 131072 91b64be3
+bios sp-u2.sp1 131072 e72943de
